@@ -18,6 +18,13 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Table,
   TableBody,
   TableCell,
@@ -56,9 +63,33 @@ import {
   type WebhookTestResult,
 } from "@/lib/api";
 
+type Provider = "teams" | "discord" | "slack";
+
+const PROVIDERS: Record<
+  Provider,
+  { label: string; placeholder: string; help: string }
+> = {
+  teams: {
+    label: "Microsoft Teams",
+    placeholder: "https://….webhook.office.com/…",
+    help: "In Microsoft Teams, create an incoming webhook in Workflows, then paste its URL here.",
+  },
+  discord: {
+    label: "Discord",
+    placeholder: "https://discord.com/api/webhooks/…",
+    help: "In Discord, open Channel Settings → Integrations → Webhooks, create a webhook and copy its URL.",
+  },
+  slack: {
+    label: "Slack",
+    placeholder: "https://hooks.slack.com/services/…",
+    help: "In Slack, create an app with Incoming Webhooks enabled, add it to a channel and copy the webhook URL.",
+  },
+};
+
 interface WebhookItem {
   ID: string;
   name: string | null;
+  provider: Provider | null;
   url: string;
   active: boolean;
   onReceiptCreated: boolean;
@@ -69,6 +100,7 @@ interface WebhookItem {
 
 interface WebhookForm {
   name: string;
+  provider: Provider;
   url: string;
   onItemsPaid: boolean;
   onReceiptCreated: boolean;
@@ -76,6 +108,7 @@ interface WebhookForm {
 
 const EMPTY_FORM: WebhookForm = {
   name: "",
+  provider: "teams",
   url: "",
   onItemsPaid: true,
   onReceiptCreated: true,
@@ -151,6 +184,7 @@ export default function Integrations() {
     setEditingId(webhook.ID);
     setForm({
       name: webhook.name ?? "",
+      provider: webhook.provider ?? "teams",
       url: webhook.url,
       onItemsPaid: webhook.onItemsPaid,
       onReceiptCreated: webhook.onReceiptCreated,
@@ -258,8 +292,8 @@ export default function Integrations() {
             <div>
               <h1 className="text-2xl font-bold tracking-tight">Integrations</h1>
               <p className="text-sm text-muted-foreground mt-1">
-                Send receipt updates to Microsoft Teams or another webhook
-                endpoint whenever an event occurs.
+                Send receipt updates to Microsoft Teams, Discord or Slack
+                whenever an event occurs.
               </p>
             </div>
             <Button className="w-full sm:w-auto" onClick={openCreate}>
@@ -306,6 +340,9 @@ export default function Integrations() {
                                 {webhook.name}
                               </p>
                             )}
+                            <p className="text-xs text-muted-foreground">
+                              {PROVIDERS[webhook.provider ?? "teams"].label}
+                            </p>
                             <p className="font-mono text-xs text-muted-foreground truncate">
                               {webhook.url}
                             </p>
@@ -455,11 +492,30 @@ export default function Integrations() {
                 {editingId ? "Edit integration" : "Add integration"}
               </DialogTitle>
               <DialogDescription>
-                In Microsoft Teams, create an incoming webhook in Workflows,
-                then paste its URL here.
+                {PROVIDERS[form.provider].help}
               </DialogDescription>
             </DialogHeader>
             <div className="flex flex-col gap-4 py-2">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="webhook-provider">Platform</Label>
+                <Select
+                  value={form.provider}
+                  onValueChange={(value) =>
+                    setForm({ ...form, provider: value as Provider })
+                  }
+                >
+                  <SelectTrigger id="webhook-provider">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {(Object.keys(PROVIDERS) as Provider[]).map((key) => (
+                      <SelectItem key={key} value={key}>
+                        {PROVIDERS[key].label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="webhook-name">Name (optional)</Label>
                 <Input
@@ -474,7 +530,7 @@ export default function Integrations() {
                 <Label htmlFor="webhook-url">Webhook URL</Label>
                 <Input
                   id="webhook-url"
-                  placeholder="https://….webhook.office.com/…"
+                  placeholder={PROVIDERS[form.provider].placeholder}
                   value={form.url}
                   onChange={(e) => {
                     setForm({ ...form, url: e.target.value });

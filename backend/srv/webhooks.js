@@ -112,10 +112,59 @@ function teamsMessage({ title, text, facts = [], link }) {
   };
 }
 
-export function buildWebhookMessage(event, details = {}) {
+function discordMessage({ title, text, facts = [], link }) {
+  const fields = facts
+    .filter((fact) => fact.value)
+    .map((fact) => ({ name: fact.title, value: String(fact.value).slice(0, 1024), inline: true }));
+  return {
+    embeds: [
+      {
+        title: title.slice(0, 256),
+        ...(text ? { description: text.slice(0, 4096) } : {}),
+        ...(link ? { url: link } : {}),
+        color: 0x5865f2,
+        fields,
+      },
+    ],
+  };
+}
+
+const escapeSlack = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function slackMessage({ title, text, facts = [], link }) {
+  const blocks = [{ type: 'header', text: { type: 'plain_text', text: title.slice(0, 150), emoji: true } }];
+  if (text) blocks.push({ type: 'section', text: { type: 'mrkdwn', text: escapeSlack(text) } });
+  const visibleFacts = facts.filter((fact) => fact.value);
+  if (visibleFacts.length) {
+    blocks.push({
+      type: 'section',
+      fields: visibleFacts.map((fact) => ({
+        type: 'mrkdwn',
+        text: `*${escapeSlack(fact.title)}*\n${escapeSlack(fact.value)}`,
+      })),
+    });
+  }
+  if (link) {
+    blocks.push({
+      type: 'actions',
+      elements: [{ type: 'button', text: { type: 'plain_text', text: 'Open receipt' }, url: link }],
+    });
+  }
+  return { text: title, blocks };
+}
+
+export const WEBHOOK_PROVIDERS = {
+  teams: teamsMessage,
+  discord: discordMessage,
+  slack: slackMessage,
+};
+
+export function buildWebhookMessage(event, details = {}, provider = 'teams') {
+  const format = (Object.hasOwn(WEBHOOK_PROVIDERS, provider) && WEBHOOK_PROVIDERS[provider]) || teamsMessage;
   const merchant = details.merchantName || 'a receipt';
   if (event === 'receipt.created') {
-    return teamsMessage({
+    return format({
       title: `🧾 New receipt: ${merchant}`,
       facts: [
         { title: 'Total', value: formatAmount(details.priceAmount, details.currency) },
@@ -134,7 +183,7 @@ export function buildWebhookMessage(event, details = {}) {
     if (items.length > MAX_LISTED_ITEMS) {
       listed.push(`- …and ${items.length - MAX_LISTED_ITEMS} more`);
     }
-    return teamsMessage({
+    return format({
       title: `✅ ${details.paidByName || 'Someone'} paid on ${merchant}`,
       text: listed.join('\n'),
       facts: [
@@ -144,7 +193,7 @@ export function buildWebhookMessage(event, details = {}) {
       link: receiptLink(details.receiptID),
     });
   }
-  return teamsMessage({
+  return format({
     title: '🔔 Splitta webhook test',
     text: 'Your webhook is connected. You will receive receipt updates here.',
     facts: [{ title: 'Sent at', value: new Date().toISOString() }],
@@ -179,7 +228,7 @@ export function deliveryUpdate(webhookID, result) {
 }
 
 export async function sendWebhook(webhook, event, details) {
-  const result = await postWebhook(webhook.url, buildWebhookMessage(event, details));
+  const result = await postWebhook(webhook.url, buildWebhookMessage(event, details, webhook.provider));
   if (!result.ok) LOG.warn(`Webhook ${webhook.ID} ${event}: ${result.message}`);
   return result;
 }
@@ -190,7 +239,7 @@ async function dispatch(event, owner, details) {
   const webhooks = await cds.db.tx((tx) =>
     tx.run(
       SELECT.from('splitta.Webhooks')
-        .columns('ID', 'url')
+        .columns('ID', 'url', 'provider')
         .where({ owner, active: true, [flag]: true }),
     ),
   );

@@ -6,6 +6,7 @@ import {
   notifyAfterCommit,
   sendWebhook,
   validateWebhookUrl,
+  WEBHOOK_PROVIDERS,
 } from './webhooks.js';
 
 const { INSERT, SELECT, UPDATE } = cds.ql;
@@ -311,13 +312,17 @@ export default class ReceiptService extends cds.ApplicationService {
         const invalid = validateWebhookUrl(data.url);
         if (invalid) return req.reject(400, invalid);
       }
+      if (req.event === 'CREATE' && !data.provider) data.provider = 'teams';
+      if ('provider' in data && !Object.hasOwn(WEBHOOK_PROVIDERS, data.provider)) {
+        return req.reject(400, 'Unsupported webhook provider.');
+      }
       if ('name' in data) data.name = data.name?.trim() || null;
     });
 
     this.on('testWebhook', async (req) => {
       const webhook = await SELECT.one
         .from('splitta.Webhooks')
-        .columns('ID', 'url')
+        .columns('ID', 'url', 'provider')
         .where({ ID: req.data.ID, owner: req.user.id });
       if (!webhook) return req.reject(404, 'Webhook not found.');
       const result = await sendWebhook(webhook, 'test');

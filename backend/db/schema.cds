@@ -35,6 +35,7 @@ entity Webhooks : cuid, managed {
   owner            : String(255) not null;
   name             : String(120);
   url              : String(2000) not null;
+  provider         : String(20) default 'teams';
   active           : Boolean default true;
   onReceiptCreated : Boolean default true;
   onItemsPaid      : Boolean default true;

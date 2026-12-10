@@ -76,3 +76,17 @@ test('omits unknown facts and links the receipt when APP_URL is set', (t) => {
   ]);
   assert.equal(card.actions[0].url, 'https://splitta.example.com/receipt/r1');
 });
+
+test('builds Discord embeds and Slack blocks', () => {
+  const details = { merchantName: 'Corner Shop', paidByName: 'Alice', priceAmount: 5, currency: 'MYR', items: [{ description: 'Teh', quantity: 1 }] };
+
+  const discord = buildWebhookMessage('items.paid', details, 'discord');
+  assert.equal(discord.embeds[0].title, '✅ Alice paid on Corner Shop');
+  assert.equal(discord.embeds[0].description, '- 1 × Teh');
+  assert.deepEqual(discord.embeds[0].fields[0], { name: 'Paid by', value: 'Alice', inline: true });
+
+  const slack = buildWebhookMessage('items.paid', details, 'slack');
+  assert.equal(slack.text, '✅ Alice paid on Corner Shop');
+  assert.equal(slack.blocks[0].type, 'header');
+  assert.equal(slack.blocks[1].text.text, '- 1 × Teh');
+});

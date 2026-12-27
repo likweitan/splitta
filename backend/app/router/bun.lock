@@ -5,7 +5,7 @@
     "": {
       "name": "approuter",
       "dependencies": {
-        "@sap/approuter": "^23.5.0",
+        "@sap/approuter": "^24.0.0",
       },
     },
   },
@@ -48,7 +48,7 @@
 
     "@ioredis/commands": ["@ioredis/commands@2.0.0", "", {}, "sha512-vrx0AE/T0h7cRZwfo1M39Cr+ZhZrkf0V8mQN75wucKCxCLD9l/VX6no3gFvrLqD1IlG/1LtzWovqEw3t0Vr9zg=="],
 
-    "@sap/approuter": ["@sap/approuter@23.5.0", "", { "dependencies": { "@sap/audit-logging": "7.0.0", "@sap/e2e-trace": "6.0.0", "@sap/logging": "9.2.3", "@sap/xsenv": "6.0.0", "@sap/xssec": "4.12.2", "agentkeepalive": "4.6.0", "axios": "1.20.0", "axios-cookiejar-support": "5.0.5", "axios-retry": "4.5.0", "base64-url": "2.3.3", "basic-auth": "1.1.0", "body-parser": "2.4.0", "cf-nodejs-logging-support": "8.0.0", "commander": "2.20.3", "compressible": "2.0.18", "compression": "1.8.2", "connect": "3.7.0", "cookie": "1.1.1", "cookie-parser": "1.4.7", "cookie-signature": "1.2.2", "debug": "4.4.3", "encodeurl": "1.0.2", "express-session": "1.19.0", "http-proxy-agent": "7.0.2", "https-proxy-agent": "7.0.6", "ioredis": "6.0.0", "jwt-decode": "2.2.0", "lodash": "4.18.1", "lru-cache": "4.1.5", "lz4-napi": "2.10.0", "mime": "4.1.0", "ms": "2.1.3", "mustache": "4.2.0", "node-cache": "5.1.2", "passport": "0.7.0", "request-stats": "2.0.1", "safe-regex": "1.1.0", "send": "0.19.2", "serve-static": "1.16.3", "tough-cookie": "4.1.4", "tv4": "1.3.0", "uid-safe": "2.1.5", "urijs": "1.19.11", "validator": "13.15.26", "verror": "1.10.1", "ws": "8.21.3", "wtfnode": "0.10.1" } }, "sha512-zxQDgMstLX9MluUdlSeN+zZrkpiaYPnxOsu/yScEyLAfLxCT8IUTyBxvzthaXpohxvUpUxahVDZIjhZbg/f1GQ=="],
+    "@sap/approuter": ["@sap/approuter@24.0.0", "", { "dependencies": { "@sap/audit-logging": "7.0.0", "@sap/e2e-trace": "6.0.0", "@sap/logging": "9.2.3", "@sap/xsenv": "6.0.0", "@sap/xssec": "4.12.2", "agentkeepalive": "4.6.0", "axios": "1.22.0", "axios-cookiejar-support": "5.0.5", "axios-retry": "4.5.0", "base64-url": "2.3.3", "basic-auth": "1.1.0", "body-parser": "2.4.0", "cf-nodejs-logging-support": "8.0.0", "commander": "2.20.3", "compressible": "2.0.18", "compression": "1.8.2", "connect": "3.7.0", "cookie": "1.1.1", "cookie-parser": "1.4.7", "cookie-signature": "1.2.2", "debug": "4.4.3", "encodeurl": "1.0.2", "express-session": "1.19.0", "http-proxy-agent": "7.0.2", "https-proxy-agent": "7.0.6", "ioredis": "6.0.0", "jwt-decode": "2.2.0", "lru-cache": "4.1.5", "lz4-napi": "2.10.0", "mime": "4.1.0", "ms": "2.1.3", "mustache": "4.2.0", "node-cache": "5.1.2", "passport": "0.7.0", "request-stats": "2.0.1", "safe-regex": "1.1.0", "send": "0.19.2", "serve-static": "1.16.3", "tough-cookie": "4.1.4", "tv4": "1.3.0", "uid-safe": "2.1.5", "urijs": "1.19.11", "validator": "13.15.26", "verror": "1.10.1", "ws": "8.23.2", "wtfnode": "0.10.1" } }, "sha512-LWMDwX1UK/ogKxBRrAGzT8cuzE6VgnjL6O8LL4EFXRBCxRAeR+jVbE1s5CUzqAElX4OS8pJCGcEA+oZf5e7kSw=="],
 
     "@sap/audit-logging": ["@sap/audit-logging@7.0.0", "", { "dependencies": { "@sap/xssec": "4.9.0", "debug": "4.4.3" } }, "sha512-0wbXJlAOenEal6nMspDKJev8fWDYA+MuRbi6iTHNdusRT2fisM9v+IWllT4fzeut6+Sd3l+5qKtA/AlbM5zGfA=="],
 
@@ -72,7 +72,7 @@
 
     "asynckit": ["asynckit@0.4.0", "", {}, "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q=="],
 
-    "axios": ["axios@1.20.0", "", { "dependencies": { "follow-redirects": "^1.16.0", "form-data": "^4.0.6", "https-proxy-agent": "^5.0.1", "proxy-from-env": "^2.1.0" } }, "sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg=="],
+    "axios": ["axios@1.22.0", "", { "dependencies": { "follow-redirects": "^1.16.2", "form-data": "^4.0.6", "https-proxy-agent": "^5.0.1" } }, "sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g=="],
 
     "axios-cookiejar-support": ["axios-cookiejar-support@5.0.5", "", { "dependencies": { "http-cookie-agent": "^6.0.8" }, "peerDependencies": { "axios": ">=0.20.0", "tough-cookie": ">=4.0.0" } }, "sha512-jJG+p7JnOYxkVrYkCDKBrLqUmcpwHZTNQrEcIEKr5qe7YVTyPAD9nCsi1cO5LDmQpQApfS430czO+oceI3g/3g=="],
 
@@ -272,8 +272,6 @@
 
     "pause": ["pause@0.0.1", "", {}, "sha512-KG8UEiEVkR3wGEb4m5yZkVCzigAD+cVEJck2CzYZO37ZGJfctvVptVO192MwrtPhzONn6go8ylnOdMhKqi4nfg=="],
 
-    "proxy-from-env": ["proxy-from-env@2.1.0", "", {}, "sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA=="],
-
     "pseudomap": ["pseudomap@1.0.2", "", {}, "sha512-b/YwNhb8lk1Zz2+bXXpS/LK9OisiZZ1SNsSLxN1x2OXVEhW2Ckr/7mWE5vrC1ZTiJlD9g19jWszTmJsB+oEpFQ=="],
 
     "psl": ["psl@1.15.0", "", { "dependencies": { "punycode": "^2.3.1" } }, "sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w=="],
@@ -366,7 +364,7 @@
 
     "wrappy": ["wrappy@1.0.2", "", {}, "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ=="],
 
-    "ws": ["ws@8.21.3", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw=="],
+    "ws": ["ws@8.23.2", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g=="],
 
     "wtfnode": ["wtfnode@0.10.1", "", { "bin": "proxy.js" }, "sha512-4mcHdlvcdSytsbFueN6QYZxmh5K7REawBk//ZOrJrtVOe548Qsq4GNEm/OUfZATqDnsX4g8uBbzmN7NdEZx09Q=="],
 
